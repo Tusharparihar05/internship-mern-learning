@@ -1,0 +1,77 @@
+.loader {
+    width: 70px;
+    height: 70px;
+
+    border-radius: 50%;
+    border: 8px solid lightgray;
+    border-top: 8px solid blue;
+
+    animation: spin 1s linear infinite;
+}
+
+.ball {
+    width: 50px;
+    height: 50px;
+    background-color: blue;
+    border-radius: 50%;
+    animation: bounce 2s ease-in-out infinite;
+}
+
+.dot {
+    width: 15px;
+    height: 15px;
+    background-color: red;
+    border-radius: 50%;
+    animation: pulse 1s ease-in-out infinite;
+}
+
+
+.container {
+    height: 300px;
+    border: 2px solid black;
+    display: flex;
+    justify-content: center;
+}
+
+@keyframes spin {
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@keyframes bounce {
+    0% {
+        transform: translateY(0px);
+    }
+
+    50% {
+        transform: translateY(150px);
+    }
+
+    100% {
+        transform: translateY(0px);
+    
+    }
+}
+@keyframes pulse {
+
+    0% {
+        transform: scale(1);
+        opacity: 1;
+    }
+
+    50% {
+        transform: scale(1.5);
+        opacity: 0.5;
+    }
+
+    100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+
+}

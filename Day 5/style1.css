@@ -1,0 +1,24 @@
+body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+.btn {
+    background-color: blue;
+    color: white;
+    padding: 15px 30px;
+    border: none;
+    border-radius: 8px;
+
+    transition: 1s;
+}
+
+.btn:hover {
+    background-color: red;
+    cursor: pointer;
+    width : 200px;
+    border-radius:6px;
+
+}
