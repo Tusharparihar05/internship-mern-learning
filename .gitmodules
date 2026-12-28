@@ -1,3 +1,6 @@
 [submodule "CampusFind"]
 	path = CampusFind
 	url = https://github.com/Tusharparihar05/CampusFind.git
+[submodule "TaskFlow"]
+	path = TaskFlow
+	url = https://github.com/Tusharparihar05/TaskFlow.git

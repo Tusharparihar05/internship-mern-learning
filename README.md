@@ -5,6 +5,7 @@ Day-wise progress repository documenting my MERN stack internship learning journ
 ## Projects
 
 - **CampusFind** — Included as a git submodule pointing to [Tusharparihar05/CampusFind](https://github.com/Tusharparihar05/CampusFind).
+- **TaskFlow** — Included as a git submodule pointing to [Tusharparihar05/TaskFlow](https://github.com/Tusharparihar05/TaskFlow).
 
 ## Cloning With Submodules
 
