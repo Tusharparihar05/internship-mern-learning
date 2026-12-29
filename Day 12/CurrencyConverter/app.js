@@ -1,0 +1,92 @@
+
+const BASE_URL =
+  "https://cdn.jsdelivr.net/npm/@fawazahmed0/currency-api@latest/v1/currencies";
+
+const dropdowns = document.querySelectorAll(".dropdown select");
+const btn = document.querySelector("form button");
+const fromCurr = document.querySelector(".from select");
+const toCurr = document.querySelector(".to select");
+const msg = document.querySelector(".msg");
+
+// Update country flag
+const updateFlag = (element) => {
+  let currCode = element.value;
+  let countryCode = countryList[currCode];
+  let newSrc = `https://flagsapi.com/${countryCode}/flat/64.png`;
+  let img = element.parentElement.querySelector("img");
+  img.src = newSrc;
+};
+
+// Populate currency dropdowns
+for (let select of dropdowns) {
+  for (let currCode in countryList) {
+    let newOption = document.createElement("option");
+    newOption.innerText = currCode;
+    newOption.value = currCode;
+    if (select.name === "from" && currCode === "USD") {
+      newOption.selected = true;
+    } 
+    else if (select.name === "to" && currCode === "INR") {
+      newOption.selected = true;
+    }
+    select.append(newOption);
+  }
+
+  // Update flag whenever currency changes
+  select.addEventListener("change", (evt) => {
+    updateFlag(evt.target);
+  });
+
+  // Display initial flags
+  updateFlag(select);
+}
+
+// Fetch exchange rate
+const updateExchangeRate = async () => {
+  let amount = document.querySelector(".amount input");
+  let amtVal = Number(amount.value);
+  if (amtVal <= 0 || isNaN(amtVal)) {
+    amtVal = 1;
+    amount.value = "1";
+  }
+  const from = fromCurr.value.toLowerCase();
+  const to = toCurr.value.toLowerCase();
+  const URL = `${BASE_URL}/${from}.json`;
+
+  try {
+    msg.innerText = "Getting exchange rate...";
+    let response = await fetch(URL);
+    if (!response.ok) {
+      throw new Error("Unable to fetch exchange rates");
+    }
+
+    let data = await response.json();
+    let rate = data[from][to];
+    if (rate === undefined) {
+      throw new Error("Exchange rate not available");
+    }
+    let finalAmount = amtVal * rate;
+    msg.innerText =
+      `${amtVal} ${fromCurr.value} = ${finalAmount.toFixed(2)} ${toCurr.value}`;
+
+  } 
+  catch (error) {
+    console.log("Error:", error.message);
+    msg.innerText = "Something went wrong. Please try again.";
+  }
+};
+
+
+
+// Button click event
+btn.addEventListener("click", (evt) => {
+  evt.preventDefault();
+  updateExchangeRate();
+
+});
+
+// Load initial exchange rate
+window.addEventListener("load", () => {
+  updateExchangeRate();
+
+});
