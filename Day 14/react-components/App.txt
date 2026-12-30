@@ -1,0 +1,16 @@
+import Comp1 from "./components/Comp1"
+
+function App() {
+  var age = 10;
+var name = "Tushar"
+var age = "32"
+    return <>
+    <h1>Hello Welcome</h1>
+    <h2>My age is {age}</h2>
+    <Comp1 name={name} age={age}/>
+    
+    </>
+  
+}
+
+export default App
