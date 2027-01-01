@@ -1,0 +1,366 @@
+import React from 'react'
+
+function App() {
+const user = [{ id: 1,name : "Tushar"},
+{ id: 2,name : "ash"},
+{ id: 3,name : "pikachu"},
+]
+
+const skilss = [
+  {id : 1, name : "Tushar" , skills : "JS"},
+  {id : 2, name : "ash" , skills : "Python"},
+  {id : 3, name : "pikachu" , skills : "Electric"},
+]
+const user2 = [1,2,3,4]
+
+  return (
+    <>
+      {user.map((item) =>{
+        return <h1 key = {item.id}>{item.name}</h1>
+      })}
+
+      <ul>
+        {user2.map((item,index) => (
+          <li key={index}>{item}</li>
+        ))}
+      </ul>
+
+
+
+
+      <table>
+        <tr>
+           <th>Id</th>
+           <th>Name</th>
+           <th>Skills</th>
+        </tr>
+        
+          {skilss.map((item) => (
+            <tr key = {item.id}>
+              <td>{item.id}</td>
+              <td>{item.name}</td>
+              <td>{item.skills}</td>
+            </tr>
+          ))}
+
+       
+      </table>
+    </>
+  )
+}
+
+export default App
+
+
+//rendering lists
+
+
+import React from 'react'
+import About from './components/About';
+import Blog from './components/Blog';
+
+function App() {
+  const loggedIn = true;
+if(loggedIn){
+  return <About/>;
+
+}
+
+else
+{
+return <Blog/>
+}
+
+}
+
+export default App
+
+//if - else conditional rendering
+
+
+import React from 'react'
+
+function App() {
+  const loggedIn = true;
+ return (
+  <div>
+    {loggedIn ? "Logged in is True":"Logged in is False"}
+    {loggedIn && <h1>Logged in is True</h1>}
+  </div>
+ )
+}
+
+export default App
+
+//other 2 conditional rendering 
+
+
+
+import React from 'react'
+import { useState } from 'react'
+function App() {
+  const [count,setCount] = useState(0);
+  const [list , setList] = useState(["Item1","Item2", "Item3"]);
+  function handleAdd() {
+  setList([...list,"item4"]);
+  }
+  function handleIncrement() {
+    setCount(prevCount => prevCount + 1);
+    setCount(prevCount => prevCount + 1);
+    setCount(prevCount => prevCount + 1);
+    setCount(prevCount => prevCount + 1);
+  }
+  return (
+    <div>
+      <h1>count : {count}</h1>
+      <button onClick = {handleIncrement}>Increment</button>
+       <ul>
+        {list.map((item,index) => (
+          <li key = {index}>{item}</li>
+        ))}
+
+       </ul>
+       <button onClick={handleAdd}>Add Item</button>
+    </div>
+  )
+}
+
+export default App
+
+//use state handling 
+
+
+import React from 'react'
+import {useState} from 'react'  
+function App() {
+  const [bgColor,setBgColor] = useState("red");
+  const [toggle,setToggle] = useState(true);
+ const [color,setColor] = useState("white");
+ function handleToggle(){
+if(toggle)
+  {
+    setBgColor("black");
+    setColor("white");
+    setToggle(false);
+    
+  } 
+  else
+  {
+    setBgColor("white");
+     setColor("black");
+    setToggle(true);
+   
+  }
+}
+  return (
+    <div style = {{width:"300px",color: color, border : "2px solid ",backgroundColor : bgColor}}>
+      <button onClick = {handleToggle}>Toggle</button>
+      <h1>Hello, React!</h1>
+      <h1>Hello, Tushar!</h1>
+      <h1>Hello, Ash!</h1>
+      <button onClick={() => setBgColor("red")}>Red</button>
+      <button onClick={() => setBgColor("blue")}>Blue</button>
+      <button onClick={() => setBgColor("green")}>Green</button>
+      <button onClick={() => setBgColor("yellow")}>Yellow</button>
+    </div>
+  )
+}
+
+export default App
+//dynamic rendering 
+
+
+import React from 'react'
+import { useState } from 'react'
+function App() {
+const [username,setUsername] = useState("");
+const [email,setEmail] = useState("");
+const [toggle,setToggle] = useState(false);
+  return (
+    <div>
+      <form>
+       <label>Enter username : </label>
+       <input type="text" value ={username} onChange={(e) => setUsername(e.target.value)}/><br/> <br/>
+       <label>Enter EMAIL: </label>
+       <input type="email" value = {email} onChange={(e) => setEmail(e.target.value)}/><br/> <br/>
+    <button onClick={(e) => { e.preventDefault();setToggle(true);}}>Submit</button>
+      </form>
+      {toggle&&(
+        <div>
+          <h1>Your username is :{username} </h1>
+            <h1>Your email is : {email} </h1>
+        </div>
+      )}
+    </div>
+  )
+}
+
+export default App
+//React Forms
+
+//controlled components
+import React from 'react'
+import { useState } from 'react'
+function App() {
+  const [data,setData] = useState({
+    username : "",
+    email : "",
+    password : ""
+  })
+  const {username,email,password} = data;
+const [toggle,setToggle] = useState(false);
+  return (
+    <div>
+      <form>
+       <label>Enter username : </label>
+       <input type="text" value ={data.username} onChange={(e) => setData({...data, username: e.target.value})}/><br/> <br/>
+       <label>Enter EMAIL: </label>
+       <input type="email" value = {data.email} onChange={(e) => setData({...data, email: e.target.value})}/><br/> <br/>
+        <label>Enter Password: </label>
+       <input type="password" value = {data.password} onChange={(e) => setData({...data, password: e.target.value})}/><br/> <br/>
+  
+    <button onClick={(e) => { e.preventDefault();setToggle(true);}}>Submit</button>
+      </form>
+      {toggle&&(
+        <div>
+          <h1>Your username is :{data.username} </h1>
+            <h1>Your email is : {data.email} </h1>
+            <h1>Your password is : {data.password} </h1>
+        </div>
+      )}
+    </div>
+  )
+}
+
+export default App
+
+
+//uncontrolled components down controlledimport React from 'react'
+import {useState,useRef} from 'react'
+
+function App() {
+const inputRef = useRef(null);
+function handleClick(e){
+  e.preventDefault();
+  console.log(inputRef.current.value);
+  inputRef.current.style.padding = "20px";
+}
+  return (
+    <div>
+      <form>
+        <input type = 'text' ref={inputRef}></input>
+        <button onClick = {handleClick}>Submit</button>
+
+      </form>
+    </div>
+  )
+}
+
+export default App
+
+
+//UseEffect 
+import React from 'react'
+import{useEffect,useState} from 'react'
+function App() {
+
+const [count,setCount] = useState(0);
+const [number,setNumber] = useState(1000000);
+  useEffect(()=>{
+    console.log("Use Effect");
+  },[count])
+  return (
+    <div>
+      <h1>Tushar </h1>
+      <h1>Count: {count}</h1>
+      <button onClick={()=>setCount(count+1)}>+++</button>
+   
+      <h1>Number: {number}</h1>
+      <button onClick={()=>setNumber(number-1)}>--</button>
+    
+    
+    </div>
+  )
+}
+
+export default App
+
+
+//Real Used case joke generator
+import React from 'react'
+import { useState } from 'react'
+function App() {
+  const [joke,setJoke] = useState({})
+async function generateJoke(){
+const data = await fetch("https://v2.jokeapi.dev/joke/Any")
+const joke = await data.json()
+setJoke(joke)
+}
+
+useEffect(()=>{
+  generateJoke()
+},[])
+
+  return (
+    <div>
+      <h1>{joke.setup}</h1>
+      <p>{joke.delivery}</p>
+      <button onClick = {generateJoke}>Generate Joke</button>
+    </div>
+  )
+}
+
+export default App
+
+
+//cleanup function 
+import React from 'react'
+import{ useEffect ,useState} from 'react'
+function App() {
+
+const [count,setCount] = useState(0)
+  useEffect(()=>{
+    function handleClick()
+    {
+      console.log("Tushar")
+    }
+    document.addEventListener("click",handleClick)
+    return ()=>{
+      document.removeEventListener("click",handleClick)
+    }
+  })
+  return (
+    <div>
+      <h1>Hello, World!</h1>
+      <h1>Count : {count}</h1>
+      <button onClick={()=>setCount(count+1)}>Increment</button>
+    </div>
+  )
+}
+
+export default App
+
+//cleanup function 2
+import React from 'react'
+import{ useEffect ,useState} from 'react'
+function App() {
+
+const [count,setCount] = useState(0)
+  useEffect(()=>{
+   const timer = setInterval(()=>{
+    console.log("Hello World")
+   },1000)
+   return ()=>{
+    clearInterval(timer)
+   }
+  })
+  return (
+    <div>
+      <h1>Hello, World!</h1>
+      <h1>Count : {count}</h1>
+      <button onClick={()=>setCount(count+1)}>Increment</button>
+    </div>
+  )
+}
+
+export default App
